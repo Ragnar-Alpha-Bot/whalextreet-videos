@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -39,7 +40,45 @@ HUD_JS = ('tl.fromTo("#suelo",{backgroundPositionY:0},{backgroundPositionY:"%%TO
           'tl.fromTo("#barrido",{y:0},{y:1930,duration:6,ease:"none",repeat:Math.ceil(%%TOTAL%%/6)},0);\n'
           'tl.fromTo(".esq",{opacity:0,scale:.6},{opacity:.7,scale:1,duration:.6,ease:"back.out(2)",stagger:.08},.1);\n')
 ANGULO = [10, 4, 22, 14, 18, 8, 16, 12]
-ANCHO_COMPLETO = ("terminal", "captura", "versus", "panel", "animal3d", "lingotes3d", "linea3d", "escudo3d", "ciudad3d", "grafico_pro")       # escenas que necesitan todo el ancho para leerse: en ellas no sale el avatar (la voz sigue)
+N_PARTICULAS = 34
+TOP_CON_SUBS_ABAJO = 240             # con los subtítulos abajo, la zona de escena sube para dejarles sitio
+FLOTANTES = ("enjambre", "conexiones", "ventanas", "montaje", "orbita")
+CON_SUBS_ABAJO = ("app_movil", "ordenador") + FLOTANTES        # escenas que, si no se dice otra cosa, llevan los subtítulos debajo
+ESTILOS_SUBS = ("subrayado", "relleno", "recuadro")  # rotan solos de un vídeo a otro si el guion no fija «subs»
+
+
+def posicion_subs(sb, e):
+    """Dónde van los subtítulos en una escena: «centro» (escena «frase»), «arriba» o «abajo» (campo «subs_pos» de la escena o del guion)."""
+    if e["tipo"] == "frase":
+        return "centro"
+    if e["tipo"] in ("gancho", "dialogo"):          # la portada no cambia; en el diálogo los avatares ocupan la parte de abajo
+        return "arriba"
+    return e.get("subs_pos") or ("abajo" if e["tipo"] in CON_SUBS_ABAJO else sb.get("subs_pos", "arriba"))
+
+
+def estilo_subs(sb):
+    return sb.get("subs") or ESTILOS_SUBS[zlib.crc32(str(sb["escenas"][0].get("texto", "")).encode("utf-8")) % len(ESTILOS_SUBS)]
+
+
+def fondo_suave(total):
+    """Fondo limpio con profundidad: dos luces grandes que se desplazan despacio y puntos de luz que suben. Siempre igual (sin azar) para que el render sea repetible."""
+    puntos, js = "", []
+    for i in range(N_PARTICULAS):
+        x, y = (i * 389 + 61) % 1060 + 10, (i * 727 + 140) % 1860 + 30
+        r = 3 + (i * 5) % 7
+        op = round(.16 + ((i * 13) % 10) / 28, 2)
+        col = "acc" if i % 3 else "acc2"
+        puntos += (f'<i class="pt" id="pt{i}" data-layout-ignore style="left:{x}px;top:{y}px;width:{r}px;height:{r}px;opacity:{op};'
+                   f'background:var(--{col});box-shadow:0 0 {r * 3}px var(--{col})"></i>')
+        js.append(f'tl.fromTo("#pt{i}",{{y:0,x:0}},{{y:{-(60 + (i * 37) % 240)},x:{(i * 29) % 90 - 45},duration:{total},ease:"none"}},0);\n')
+    html = ('<div id="hud"><div id="luz1" class="luz" data-layout-ignore></div><div id="luz2" class="luz" data-layout-ignore></div>'
+            f'<div id="suelo" class="tenue" data-layout-ignore></div>{puntos}<div id="vineta"></div></div>\n')
+    medio = round(total / 2, 2)
+    js += [f'tl.fromTo("#suelo",{{backgroundPositionY:0}},{{backgroundPositionY:"{round(total * 12)}px",duration:{total},ease:"none"}},0);\n',
+           f'tl.fromTo("#luz1",{{x:0,y:0,scale:1}},{{x:-190,y:150,scale:1.18,duration:{medio},ease:"sine.inOut",yoyo:true,repeat:1}},0);\n',
+           f'tl.fromTo("#luz2",{{x:0,y:0,scale:1.1}},{{x:210,y:-170,scale:.94,duration:{medio},ease:"sine.inOut",yoyo:true,repeat:1}},0);\n']
+    return html, "".join(js)
+ANCHO_COMPLETO = ("terminal", "captura", "versus", "panel", "animal3d", "lingotes3d", "linea3d", "escudo3d", "ciudad3d", "grafico_pro", "app_movil", "ordenador", "frase") + FLOTANTES       # escenas que necesitan todo el ancho para leerse: en ellas no sale el avatar (la voz sigue)
 
 CSS = """
 @font-face { font-family:"InterW"; src:url("assets/Inter-Bold.otf"); font-weight:700; }
@@ -65,12 +104,19 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg);
 #scan { position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 2px, transparent 2px 6px); }
 #barrido { position:absolute; left:0; right:0; top:-8px; height:6px; background:linear-gradient(90deg, transparent, var(--acc), transparent); opacity:.22; filter:blur(1px); }
 #vineta { position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 55%, rgba(4,7,16,.55) 100%); }
+.luz { position:absolute; border-radius:50%; }
+#luz1 { left:240px; top:60px; width:1100px; height:1100px; background:radial-gradient(circle, %%LUZ1%%, transparent 66%); }
+#luz2 { left:-500px; top:850px; width:1200px; height:1200px; background:radial-gradient(circle, %%LUZ2%%, transparent 66%); }
+#suelo.tenue { opacity:.09; top:1250px; }
+.pt { position:absolute; border-radius:50%; }
 #top { position:absolute; left:64px; right:64px; top:110px; display:flex; align-items:center; justify-content:space-between; z-index:20; }
 #top img { height:54px; }
 #pill { font-family:"PlexW",monospace; font-weight:700; font-size:28px; letter-spacing:.14em; color:var(--acc); border:2px solid var(--acc); padding:10px 22px; border-radius:999px; }
 .sub { position:absolute; left:50px; right:50px; top:232px; height:220px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0 18px; text-align:center; font-weight:700; font-size:80px; line-height:1.08; letter-spacing:-.02em; z-index:30; text-shadow:0 4px 30px rgba(0,0,0,.7); }
 .w { position:relative; display:inline-block; opacity:.38; color:var(--text); }
 .u { position:absolute; left:0; right:0; bottom:-4px; height:9px; border-radius:5px; background:var(--resalte); transform-origin:left center; transform:scaleX(0); }
+.sub.abajo { top:1272px; height:214px; font-size:74px; }
+.sub.centro { top:610px; height:700px; align-content:center; gap:10px 34px; line-height:1.04; text-transform:uppercase; }
 .scene { position:absolute; top:%%TOP%%px; height:%%AH%%px; z-index:6; }
 .col { display:flex; flex-direction:column; height:100%; }
 .chip { display:inline-block; font-family:"PlexW",monospace; font-weight:700; letter-spacing:.12em; padding:.32em .85em; border-radius:999px; color:var(--c); border:2px solid var(--c); background:color-mix(in srgb, var(--c) 14%, transparent); }
@@ -178,10 +224,11 @@ def construir(proyecto):
         else:
             W, left = (648, 384) if LADO[next(iter(quienes[i]))] == "izq" else (648, 48)   # el contenido se pone en el lado contrario al avatar
         ctx = Ctx(i, t0s[i], t1s[i], inicio[ks[i]], fin[ks[i]], PAL[ks[i]], W, AREA_H, p)
+        subida = f";top:{TOP_CON_SUBS_ABAJO}px" if posicion_subs(sb, e) == "abajo" else ""      # la escena sube para dejar sitio a los subtítulos
         ctx.proyecto = proyecto
         h, js = ESCENAS[e["tipo"]][0](ctx, dict(e, _habla=habla[i], _lado=LADO[habla[i]]))
         sid = f"S{i}"
-        html_esc.append(f'<div class="scene clip" id="{sid}" data-start="{t0s[i]}" data-duration="{round(t1s[i] - t0s[i], 2)}" data-track-index="1" style="left:{left}px;width:{W}px">{h}</div>')
+        html_esc.append(f'<div class="scene clip" id="{sid}" data-start="{t0s[i]}" data-duration="{round(t1s[i] - t0s[i], 2)}" data-track-index="1" style="left:{left}px;width:{W}px{subida}">{h}</div>')
         js_esc.append(fromTo(f"#{sid}", {"opacity": 0}, {"opacity": 1, "duration": .05 if i == 0 else .12}, t0s[i]))
         if cfg_ritmo["zoom_escena"]:                      # empuje de cámara muy lento: nada se queda quieto
             js_esc.append(fromTo(f"#{sid}", {"scale": 1}, {"scale": round(1 + cfg_ritmo["zoom_escena"], 4), "duration": round(t1s[i] - t0s[i], 2), "ease": "none"}, t0s[i]))
@@ -194,14 +241,17 @@ def construir(proyecto):
 
     # --- subtítulos palabra a palabra ------------------------------------------------------------------------------
     sub_html, sub_js, nch = [], [], 0
-    rc = sb.get("subs") == "recuadro"           # estilo opcional de subtítulos (por defecto: palabra activa subrayada)
-    for k in ks:
+    estilo = estilo_subs(sb)                    # «subrayado», «relleno» (lo dicho se queda en color) o «recuadro»
+    rc = estilo == "recuadro"
+    for ie, k in enumerate(ks):
         ws = PAL[k]
+        pos = posicion_subs(sb, escenas[ie])
+        max_pal, max_car = (2, 12) if pos == "centro" else (4, 22)
         grupos, cur = [], []
         for i, w in enumerate(ws):
             cur.append(i)
             txt = " ".join(ws[j]["t"] for j in cur)
-            if len(cur) >= 4 or len(txt) >= 22 or (re.search(r"[.:?!,]$", w["t"]) and len(cur) >= 2):
+            if len(cur) >= max_pal or len(txt) >= max_car or (re.search(r"[.:?!,]$", w["t"]) and len(cur) >= 2):
                 grupos.append(cur); cur = []
         if cur:
             grupos.append(cur)
@@ -217,12 +267,25 @@ def construir(proyecto):
             a = arranques[gi]
             b = arranques[gi + 1] if gi + 1 < len(grupos) else round(max(fin[k] + 0.12, a + MIN_BLOQUE), 2)
             spans = "".join(f'<span class="w" id="w{nch}_{j}">{ws[i]["t"]}<i class="u" id="u{nch}_{j}"></i></span> ' for j, i in enumerate(g))
-            sub_html.append(f'<div class="sub clip{" rc" if rc else ""}" id="c{nch}" data-start="{a}" data-duration="{round(b - a, 2)}" data-track-index="6">{spans}</div>')
+            letra = ""
+            if pos == "centro":                        # palabras enormes en medio: la más larga del bloque tiene que caber
+                letra = f' style="font-size:{int(min(170, 900 / (0.72 * max(len(ws[i]["t"]) for i in g))))}px"'
+            clases = "sub clip" + (" rc" if rc else "") + ("" if pos == "arriba" else " " + pos)
+            sub_html.append(f'<div class="{clases}" id="c{nch}"{letra} data-start="{a}" data-duration="{round(b - a, 2)}" data-track-index="6">{spans}</div>')
             sub_js.append(fromTo(f"#c{nch}", {"opacity": 0, "y": 16, "scale": .97}, {"opacity": 1, "y": 0, "scale": 1, "duration": .14, "ease": "power3.out"}, a))
             EV.append((a, "tick", 0.16))
             for j, i in enumerate(g):
                 t0 = round(inicio[k] + ws[i]["ini"], 3)
                 t1 = round(inicio[k] + ws[g[j + 1]]["ini"], 3) if j + 1 < len(g) else round(inicio[k] + ws[i]["fin"] + 0.05, 3)
+                if pos == "centro":             # cada palabra salta al decirla y se queda
+                    sub_js.append(f'tl.set("#w{nch}_{j}",{{opacity:0}},{a});tl.set("#u{nch}_{j}",{{opacity:0}},{a});'
+                                  f'tl.fromTo("#w{nch}_{j}",{{scale:1.7,y:30}},{{scale:1,y:0,duration:.22,ease:"back.out(2)",immediateRender:false}},{t0});'
+                                  f'tl.set("#w{nch}_{j}",{{opacity:1,color:"{p["resalte"]}"}},{t0});tl.set("#w{nch}_{j}",{{color:"{p["text"]}"}},{t1});')
+                    continue
+                if estilo == "relleno":         # lo que ya se ha dicho se queda en el color del tema
+                    sub_js.append(f'tl.set("#u{nch}_{j}",{{opacity:0}},{a});tl.set("#w{nch}_{j}",{{opacity:1,color:"{p["acc"]}"}},{t0});'
+                                  f'tl.fromTo("#w{nch}_{j}",{{scale:1.14}},{{scale:1,duration:.18,ease:"power2.out",immediateRender:false}},{t0});')
+                    continue
                 if rc:                          # recuadro: la palabra activa va en un cuadro de color con letra oscura
                     sub_js.append(f'tl.set("#w{nch}_{j}",{{opacity:1,color:"#0B1020",backgroundColor:"{p["resalte"]}"}},{t0});'
                                   f'tl.set("#w{nch}_{j}",{{color:"{p["text"]}",backgroundColor:"rgba(0,0,0,0)"}},{t1});')
@@ -312,10 +375,13 @@ def construir(proyecto):
     etiqueta = sb.get("etiqueta") or p["etiqueta"]
     pie = "Contenido educativo, no es asesoramiento financiero" + ("<br/>Gráficos ilustrativos, sin datos reales" if sb["ilustrativo"] else "")
     vars_ = ";".join(f"--{k}:{p[k]}" for k in ("bg", "surface", "raised", "text", "muted", "border", "up", "down", "warn", "acc", "acc2", "resalte"))
-    css = CSS.replace("%%VARS%%", vars_).replace("%%GLOW1%%", rgb(p["acc"], .12)).replace("%%GLOW2%%", rgb(p["acc2"], .13)).replace("%%TOP%%", str(AREA_TOP)).replace("%%AH%%", str(AREA_H))
+    css = CSS.replace("%%VARS%%", vars_).replace("%%GLOW1%%", rgb(p["acc"], .12)).replace("%%GLOW2%%", rgb(p["acc2"], .13)).replace("%%LUZ1%%", rgb(p["acc"], .17)).replace("%%LUZ2%%", rgb(p["acc2"], .15)).replace("%%TOP%%", str(AREA_TOP)).replace("%%AH%%", str(AREA_H))
 
+    suave = sb.get("fondo", "suave") == "suave"            # «panel» recupera el fondo anterior (rejilla, marcos y escaneo)
+    hud_html, hud_js = fondo_suave(TOTAL) if suave else (HUD_HTML, HUD_JS.replace("%%TOTAL%%", str(TOTAL)))
+    rejilla = "" if suave else '<div id="grid"></div>\n'
     body = (f'<div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">\n'
-            f'<div id="grid"></div>\n' + HUD_HTML + f'<div id="top"><img src="assets/isotipo.png" alt="WhaleXtreet" /><div id="pill">{etiqueta}</div></div>\n'
+            f'{rejilla}' + hud_html + f'<div id="top"><img src="assets/isotipo.png" alt="WhaleXtreet" /><div id="pill">{etiqueta}</div></div>\n'
             + ("\n".join(sub_html)) + "\n" + ("\n".join(html_esc)) + "\n"
             + "".join(f'<div id="av_{av}" class="av {LADO[av]}"><div id="flip_{av}">{_svg_avatar(av)}</div></div>\n' for av in LISTA_AVATARES if any(av in q for q in quienes))
             + f'<div id="foot">{pie}</div>\n'
@@ -324,8 +390,8 @@ def construir(proyecto):
     js = ("const fm=(v,d)=>{const neg=v<0;let s=Math.abs(v).toFixed(d);let [a,b]=s.split('.');a=a.replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.');return (neg?'-':'')+(b?a+','+b:a)};\n"
           + PRELUDE_GSAP +
           "const tl = gsap.timeline({ paused: true });\n"
-          f'tl.fromTo("#grid",{{y:0}},{{y:-72,duration:{TOTAL},ease:"none"}},0);\n'
-          + HUD_JS.replace("%%TOTAL%%", str(TOTAL)) +
+          + ("" if suave else f'tl.fromTo("#grid",{{y:0}},{{y:-72,duration:{TOTAL},ease:"none"}},0);\n')
+          + hud_js +
           'tl.fromTo("#top",{opacity:0,y:-20},{opacity:1,y:0,duration:.5,ease:"power3.out"},.05);\n'
           + "\n".join(js_esc) + "\n"
           + "\n"

@@ -52,8 +52,13 @@ def validar(sb):
     modo = sb.get("avatar", "profesor")
     if modo not in ("profesor", "rubio", "ambos"):
         errores.append("«avatar» debe ser «profesor», «rubio» o «ambos» (los dos, para conversaciones)")
-    if sb.get("subs", "subrayado") not in ("subrayado", "recuadro"):
-        errores.append("«subs» debe ser «subrayado» (por defecto) o «recuadro» (la palabra activa en un cuadro de color)")
+    if sb.get("subs", "subrayado") not in ("subrayado", "relleno", "recuadro"):
+        errores.append("«subs» debe ser «subrayado», «relleno» (lo dicho se queda en color) o «recuadro» (la palabra activa en un cuadro de color)")
+    for e in [sb] + [x for x in sb.get("escenas") or [] if isinstance(x, dict)]:
+        if e.get("subs_pos", "arriba") not in ("arriba", "abajo"):
+            errores.append("«subs_pos» debe ser «arriba» o «abajo»")
+    if sb.get("fondo", "suave") not in ("suave", "panel"):
+        errores.append("«fondo» debe ser «suave» (por defecto) o «panel» (rejilla y marcos)")
     v = sb.get("etiqueta")
     if v is not None and (not isinstance(v, str) or not v or len(v) > 24):
         errores.append("«etiqueta» debe ser un texto de hasta 24 caracteres")

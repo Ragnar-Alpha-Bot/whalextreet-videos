@@ -45,6 +45,22 @@ def unir(trozos, sr, objetivo):
     return np.concatenate(partes)
 
 
+def apretar_gancho(x, sr, hueco_s=0.2):
+    """El gancho no puede empezar en silencio ni pararse: quita el silencio inicial y final y recorta los huecos internos largos."""
+    n = int(sr * 0.01)
+    habla = [float(np.sqrt(np.mean(x[i:i + n] ** 2))) > 0.008 for i in range(0, len(x), n)]
+    if not any(habla):
+        return x
+    primero, ultimo = habla.index(True), len(habla) - 1 - habla[::-1].index(True)
+    tope = int(hueco_s / 0.01)
+    partes, callados = [], 0
+    for j in range(max(primero - 1, 0), min(ultimo + 6, len(habla))):
+        callados = 0 if habla[j] else callados + 1
+        if callados <= tope:
+            partes.append(x[j * n:(j + 1) * n])
+    return np.concatenate(partes)
+
+
 if __name__ == "__main__":
     proyecto = Path(sys.argv[1]).resolve()
     lineas = json.loads((proyecto / "guion.json").read_text(encoding="utf-8"))
@@ -100,6 +116,8 @@ if __name__ == "__main__":
             assert sr_c == sr, "las frases deben tener la misma frecuencia de muestreo"
             trozos.append((frases.acelerar(audio, sr_c, cfg["velocidad"]), pausa))
         final = unir(trozos, sr, objetivo)
+        if k == "l1":
+            final = apretar_gancho(final, sr)
         sf.write(salida / f"{k}.wav", final, sr)
         duraciones[k] = {"texto": texto, "segundos": round(len(final) / sr, 2), "voz": quien, "huella": frases.huella_audio(cfg)}
         print(f"[{k}] {duraciones[k]['segundos']} s de audio en {len(trozos)} trozos", flush=True)

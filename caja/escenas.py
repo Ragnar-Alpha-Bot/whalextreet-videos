@@ -523,6 +523,12 @@ def v_gancho(d, err):
     if d.get("motivo") is not None:
         from escenas_meta import v_motivo
         v_motivo(d, err)
+    if d.get("figura3d") is not None:
+        from escenas3d_pro import FIGURAS_GANCHO
+        if d["figura3d"] not in FIGURAS_GANCHO:
+            err(f"«figura3d» debe ser una de {sorted(FIGURAS_GANCHO)}")
+        if d.get("motivo") is not None or d.get("grafico") == "cifra":
+            err("el gancho lleva «figura3d», «motivo» o gráfico «cifra»: solo uno de los tres")
     g = d.get("grafico", "pulso")
     if g not in GRAFICOS_GANCHO:
         err(f"«grafico» debe ser uno de {list(GRAFICOS_GANCHO)}")
@@ -570,6 +576,8 @@ def _ajustar_fs_gancho(ws, fs, d, graf, motivo, ancho):
     """Reduce la letra del gancho hasta que quepa todo (gráfico incluido) en la zona de escena."""
     graf_h = 430 if motivo else {"pulso": 260, "caida": 300, "subida": 300, "cifra": 240}.get(graf, 0)
     graf_h = min(graf_h, 300) if motivo else graf_h
+    if d.get("figura3d"):
+        graf_h = 440
     while fs > 84 and _alto_fijo_gancho(ws, fs, d) + graf_h + 30 > AREA_UTIL:
         fs = int(fs * .92)
     return fs
@@ -604,6 +612,10 @@ def e_gancho(c, d):
     ap = d.get("apertura") or APERTURAS[sum(map(ord, t)) % len(APERTURAS)]   # rotación: cada gancho abre de una forma distinta (se puede forzar con «apertura»)
     if ap == "negro" and motivo and not d.get("apertura"):       # con animación de metáfora, la apertura automática no es el negro minimalista
         ap = "zoom3d"
+    figura = d.get("figura3d")
+    if figura:                                                    # la figura 3D sustituye al icono/gráfico y a la apertura en negro
+        graf, motivo = "ninguno", None
+        ap = "zoom3d" if ap == "negro" else ap
     if ap == "negro" and graf != "cifra":                         # tipografía minimalista: nada más que el texto
         graf, motivo = "ninguno", None
     if motivo:
@@ -661,6 +673,9 @@ def e_gancho(c, d):
         ident = f"{pf}mv"
         gr_html = escenas_meta.canvas(ident, c.W, c.n(altura_motivo_gancho(ws, fs, d))) + escenas_meta.modulo(ident, motivo, c.t0 + .02, {"escala": 1.3})
         escenas_meta.sonido_entrada(c, motivo, .05)
+    if figura:
+        from escenas3d_pro import figura_gancho
+        gr_html = figura_gancho(c, figura, int(max(340, min(600, AREA_UTIL - _alto_fijo_gancho(ws, fs, d) - 30))))
     # --- estructura: kicker, gráfico, texto enorme, subtexto ---
     if ap == "negro":
         d = {k: v for k, v in d.items() if k != "kicker"}
@@ -852,5 +867,7 @@ import escenas3d  # noqa: E402,F401  (registra las escenas 3D: barras3d, moneda3
 import escenas_meta  # noqa: E402,F401  (registra la escena «metafora» y el «motivo» del gancho)
 import escenas_ui  # noqa: E402,F401  (registra «pasos» y «checklist»)
 import escenas_recursos  # noqa: E402,F401  (registra «terminal», «ranking» y «captura»: recursos que se usan solo cuando el tema lo pide)
+import escenas_dispositivos  # noqa: E402,F401  (registra «app_movil» y «ordenador»: maquetas de móvil y ventana de ordenador)
+import escenas_flotantes  # noqa: E402,F401  (registra «enjambre», «conexiones», «ventanas», «montaje» y «orbita»: recuadros flotantes en 3D)
 import escenas_versus  # noqa: E402,F401  (registra «versus» con muñecos, «movil», «calendario» y «panel»; el cierre «compartir» se pide desde e_cta)
 import escenas_grafico  # noqa: E402,F401  (registra «grafico_pro»: gráfico de línea, área o velas con datos reales, TradingView Lightweight Charts)
