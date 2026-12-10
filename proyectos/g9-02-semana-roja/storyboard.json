@@ -1,0 +1,112 @@
+{
+ "tema": "alerta",
+ "tipo_post": "datos",
+ "avatar": "rubio",
+ "etiqueta": "LA SEMANA · DIC 2026",
+ "serie_top": false,
+ "ilustrativo": false,
+ "subs": "recuadro",
+ "escenas": [
+  {
+   "tipo": "gancho",
+   "voz": "Bitcoin, Tesla y Nvidia se han hundido. Esto es lo que ha pasado.",
+   "texto": "SEMANA EN ROJO",
+   "resalte": "ROJO",
+   "kicker": "ÚLTIMA HORA",
+   "icono": "ninguno",
+   "grafico": "ninguno",
+   "apertura": "zoom3d",
+   "figura3d": "velas_caen"
+  },
+  {
+   "tipo": "panel_led",
+   "titulo": "Así va el mercado",
+   "cinta": "Dic. 2026 · Fuentes: Bloomberg, Reuters y Bolsamanía",
+   "voz": "Bitcoin llegó a caer un sesenta y ocho por ciento desde su récord. Tesla perdió un diez en un solo día. Nvidia, casi un seis. Y mientras tanto, el Ibex subió en la semana.",
+   "filas": [
+    {
+     "n": "BITCOIN",
+     "v": "40.876 $",
+     "c": "68 %",
+     "sube": false,
+     "cuando": "Bitcoin"
+    },
+    {
+     "n": "TESLA",
+     "v": "7 dic",
+     "c": "10,4 %",
+     "sube": false,
+     "cuando": "Tesla"
+    },
+    {
+     "n": "NVIDIA",
+     "v": "7 dic",
+     "c": "5,7 %",
+     "sube": false,
+     "cuando": "Nvidia"
+    },
+    {
+     "n": "IBEX 35",
+     "v": "19.466",
+     "c": "0,4 %",
+     "sube": true,
+     "cuando": "Ibex"
+    }
+   ]
+  },
+  {
+   "tipo": "recorte",
+   "cabecera": "Lunes 7 dic",
+   "titular": "TESLA CAE",
+   "cifra": "−10,4 %",
+   "detalle": "Se rompen las conversaciones para fusionarse con SpaceX",
+   "sello": "Reuters",
+   "voz": "Lo de Tesla tiene nombre. Según Reuters, se rompieron las conversaciones para fusionarse con SpaceX, y quien había comprado esperando esa fusión salió corriendo.",
+   "cuando_cifra": "Reuters",
+   "cuando_detalle": "conversaciones"
+  },
+  {
+   "tipo": "comic_dias",
+   "titulo": "Tu cabeza en una caída",
+   "voz": "Y así se vive por dentro. El lunes piensas que no es nada. El miércoles ya miras el móvil cada hora. El viernes vendes con pánico. Un mes después, te preguntas por qué lo hiciste.",
+   "vinetas": [
+    {
+     "dia": "LUNES",
+     "t": "Bah, no es nada",
+     "cara": "normal",
+     "cuando": "lunes"
+    },
+    {
+     "dia": "MIÉRCOLES",
+     "t": "Lo miro cada hora",
+     "cara": "nervioso",
+     "cuando": "miércoles"
+    },
+    {
+     "dia": "VIERNES",
+     "t": "¡Vendo todo ya!",
+     "cara": "panico",
+     "cuando": "viernes"
+    },
+    {
+     "dia": "UN MES",
+     "t": "¿Por qué lo hice?",
+     "cara": "nervioso",
+     "cuando": "después"
+    }
+   ]
+  },
+  {
+   "tipo": "frase",
+   "kicker": "OJO",
+   "voz": "Nadie sabe si caerá más. Esto es información, no una recomendación. Antes de tocar nada, decide cuándo vas a necesitar ese dinero. Si lo necesitas pronto, quizá no debería estar en bolsa. Si es para dentro de muchos años, un mal mes pesa mucho menos."
+  },
+  {
+   "tipo": "cta",
+   "comenta": {
+    "que": "qué haces cuando todo cae",
+    "sigue": "para la actualidad del mercado"
+   }
+  }
+ ]
+}

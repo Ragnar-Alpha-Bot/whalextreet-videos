@@ -41,6 +41,20 @@ def test_aperturas_prohibidas_se_rechazan():
         rechaza(con_gancho(voz=mal), "no puede empezar")
 
 
+def test_jerga_en_el_gancho_se_rechaza():
+    rechaza(con_gancho(voz="Lockheed Martin tiene una cartera de pedidos enorme."), "jerga")
+    rechaza(con_gancho(voz="Su capitalización se dispara en bolsa."), "jerga")
+
+
+def test_gancho_de_serie_nombra_la_serie():
+    sb = con_gancho(voz="Rheinmetall se desploma un dieciséis por ciento.")
+    sb["serie_top"] = True
+    rechaza(sb, "nombra la serie")
+    sb = con_gancho(voz="¿Y las armas de Europa? Top diez acciones de defensa. Parte dos.")
+    sb["serie_top"] = True
+    guion.validar(sb)
+
+
 def test_angulo_desconocido_se_rechaza():
     rechaza(con_gancho(angulo="clickbait"), "angulo")
 

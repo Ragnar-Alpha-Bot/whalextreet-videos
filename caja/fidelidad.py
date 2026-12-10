@@ -72,6 +72,8 @@ def _visibles(e):
         return [e.get("titulo"), e.get("subtitulo")]
     if t in ("donut", "donut3d"):
         return [e.get("titulo"), [(x.get("n"), x.get("v")) for x in e.get("segmentos", [])]]
+    if t == "montones3d":
+        return [e.get("titulo"), e.get("subtitulo"), [(x.get("n"), x.get("v")) for x in e.get("columnas", [])]]
     if t == "lista":
         return [e.get("titulo"), [x if isinstance(x, str) else x.get("t") for x in e.get("items", [])]]
     if t == "tarjetas":
@@ -88,6 +90,23 @@ def _visibles(e):
         return [e.get("ronda"), [(e.get(l) or {}).get("texto") for l in ("novato", "pro")], [(e.get(l) or {}).get("etiqueta") for l in ("novato", "pro")]]
     if t == "movil":
         return [e.get("titulo"), [x.get("t") for x in e.get("mensajes", []) if isinstance(x, dict)], e.get("sello")]
+    if t in ("app_movil", "ordenador"):
+        filas = [(x.get("t"), x.get("v")) for x in e.get("filas", []) if isinstance(x, dict)]
+        cifra = e.get("saldo") or e.get("movil") or {}
+        return [e.get("titulo"), e.get("app"), e.get("cabecera"), e.get("url"), e.get("boton"), cifra.get("etiqueta"), cifra.get("valor"), filas,
+                [x.get("t") for x in e.get("chips") or [] if isinstance(x, dict)]]
+    if t == "enjambre":
+        return [e.get("titulo"), [(x.get("t"), x.get("v")) for x in e.get("tarjetas", []) if isinstance(x, dict)]]
+    if t == "orbita":
+        return [e.get("titulo"), (e.get("centro") or {}).get("t"), [(x.get("t"), x.get("v")) for x in e.get("satelites", []) if isinstance(x, dict)]]
+    if t == "conexiones":
+        return [e.get("titulo"), [[(e.get(k) or {}).get("etiqueta"), [x.get("t") for x in (e.get(k) or {}).get("nodos", [])]] for k in ("arriba", "abajo")]]
+    if t == "ventanas":
+        return [e.get("titulo"), [(v.get("nombre"), v.get("etiqueta"), [x.get("t") for x in v.get("items", [])]) for v in e.get("ventanas", [])]]
+    if t == "montaje":
+        return [e.get("nombre"), e.get("final"), [(p.get("t"), p.get("items")) for p in e.get("pasos", [])]]
+    if t == "frase":
+        return [e.get("kicker")]
     if t == "calendario":
         return [e.get("titulo"), e.get("pie"), e.get("etiqueta")]
     if t == "panel":
@@ -109,7 +128,7 @@ def comprobar(sb, texto_fuente, datos=None):
     problemas = []
     for i, e in enumerate(sb["escenas"], 1):
         if e.get("ilustrativo"):
-            if e["tipo"] not in ("grafico", "grafico_pro", "linea3d", "barras", "barras3d", "donut", "donut3d", "numero"):
+            if e["tipo"] not in ("grafico", "grafico_pro", "linea3d", "barras", "barras3d", "donut", "donut3d", "numero", "app_movil", "ordenador", "enjambre", "orbita"):
                 problemas.append(f"escena {i} ({e['tipo']}): solo grafico, linea3d, barras, barras3d, donut y numero pueden ser ilustrativos")
             elif "ilustrativo" not in str(e.get("titulo") or e.get("etiqueta") or "").lower():
                 problemas.append(f"escena {i} ({e['tipo']}): una escena ilustrativa debe decir «(ilustrativo)» en su título o etiqueta")
@@ -119,6 +138,21 @@ def comprobar(sb, texto_fuente, datos=None):
                 for n in sorted(numeros_de(x.get("valor") if isinstance(x, dict) else None)):
                     if not _cerca(n, permitidos):
                         problemas.append(f"escena {i} (ranking): la cifra {n:g} no aparece en el post ni en sus datos")
+        if e["tipo"] in ("app_movil", "ordenador"):      # cada cifra de la pantalla es un dato, aunque sea pequeña
+            pantalla = [x.get("v") for x in e.get("filas", []) if isinstance(x, dict)] + [(e.get("saldo") or e.get("movil") or {}).get("valor")]
+            for n in sorted(numeros_de(pantalla)):
+                if not _cerca(n, permitidos):
+                    problemas.append(f"escena {i} ({e['tipo']}): la cifra {n:g} no aparece en el post ni en sus datos")
+        if e["tipo"] in ("enjambre", "orbita"):          # las cifras de las tarjetas son datos, aunque sean pequeñas
+            for x in e.get("tarjetas") or e.get("satelites") or []:
+                for n in sorted(numeros_de(x.get("v") if isinstance(x, dict) else None)):
+                    if not _cerca(n, permitidos):
+                        problemas.append(f"escena {i} ({e['tipo']}): la cifra {n:g} no aparece en el post ni en sus datos")
+        if e["tipo"] == "montones3d":                    # cada montón es un dato: se comprueba aunque sea pequeño
+            for x in e.get("columnas", []):
+                for n in sorted(numeros_de(x.get("v"))):
+                    if not _cerca(n, permitidos):
+                        problemas.append(f"escena {i} (montones3d): la cifra {n:g} no aparece en el post ni en sus datos")
         if e["tipo"] == "versus":                        # las etiquetas del versus (p. ej. «4 horas») también son datos: tienen que venir del post
             for lado in ("novato", "pro"):
                 for n in sorted(numeros_de((e.get(lado) or {}).get("etiqueta"))):

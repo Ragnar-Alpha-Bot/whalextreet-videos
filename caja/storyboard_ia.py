@@ -38,7 +38,7 @@ REGLAS DE LA MARCA (innegociables)
 
 ESTRUCTURA
 - Entre 5 y 8 escenas. La PRIMERA es siempre un «gancho»; la ÚLTIMA siempre {"tipo": "cta"}. En medio, las que encajen con el contenido.
-- Objetivo: 30-45 segundos hablados en total (90-130 palabras entre todas las «voz»).
+- Objetivo: UN MINUTO hablado, MÍNIMO 50 segundos (ideal 55-70 s): entre 125 y 170 palabras entre todas las «voz» (sin contar el cierre, que lo pone el código). Un vídeo de 30 s va tan deprisa que no se entiende: explica con calma cada idea, da un ejemplo con números sencillos y deja respirar el ritmo. Nada de relleno: más tiempo = más claridad, no más palabras vacías.
 - Cada escena lleva «voz»: lo que se locuta, en español de España natural y hablado. Sin emojis, hashtags ni URLs. Escribe en letra los números
   pequeños y las siglas difíciles de leer en voz alta (en pantalla sí van en cifras). Máx. 300 caracteres por «voz».
 - GANCHO (pauta de la marca, OBLIGATORIO y BRUTAL: tiene que hacer PARAR el vídeo en 2 segundos; si no lo consigue, reescríbelo): lo más importante del vídeo. Eres un copywriter experto en contenido viral de finanzas, bolsa, trading y cripto. Los 2 primeros segundos
@@ -85,6 +85,8 @@ ESCENAS DISPONIBLES (todas con "voz"; «cuando» = una palabra de la voz en la q
 - linea3d: igual que «grafico» (titulo, puntos, unidad, etiquetas; sin anotaciones) pero en 3D (cinta brillante con área y cámara que gira). Úsala para la evolución de un dato REAL del post (2 a 40 puntos); misma regla de cifras que «grafico» (si es un ejemplo, "ilustrativo": true y «(ilustrativo)» en el título).
 - grafico_pro: {"titulo":"máx. 44","modo":"area|linea|velas","puntos":[2 a 260 números],"velas":[{"o":..,"h":..,"l":..,"c":..}] (2 a 150, solo con modo velas),"etiquetas":["inicio","fin"],"unidad":"","zoom":true|false,"anotaciones":[{"i":posición,"texto":"máx. 28","cuando":"palabra"}] (0 a 3)}
   gráfico profesional (estilo TradingView) con la serie REAL del post que se va dibujando, con zoom y anotaciones. SOLO si el post trae una serie real de datos (datos_reales) con al menos 8 puntos o velas; las cifras visibles (anotaciones, etiquetas) deben estar en el post o en sus datos. Si no hay serie real, usa «grafico».
+- montones3d: {"titulo":"máx. 44","unidad":"máx. 4, opcional","columnas":[{"n":"máx. 12","v":número>0,"cuando":"palabra de la voz"}] (2 a 5),"destacar":índice opcional,"subtitulo":"máx. 60, opcional"} montones de monedas 3D cuya altura es proporcional a cada cifra REAL del post. Para comparar cantidades de dinero.
+- En el «gancho» puedes añadir "figura3d" (según el TEMA del vídeo, solo si encaja): velas_suben|velas_caen (trading, bolsa), toro|oso (mercado alcista o bajista), monedas (dinero), cripto, lingotes (oro), escudo (estafas, riesgo), ciudad (economía, vivienda), mundo (macro). No la uses junto a "motivo" ni a grafico "cifra".
 - escudo3d: {"titulo":"máx. 44","subtitulo":"máx. 60, opcional"} escudo 3D con un visto bueno y anillos que giran. Para proteger el capital, stop loss, gestión del riesgo; sin cifras.
 - ciudad3d: {"titulo":"máx. 44","subtitulo":"máx. 60, opcional"} ciudad de rascacielos que crece mientras la cámara avanza por la avenida. Para economía, crecimiento o mercados en general; es una ilustración, sin datos.
 - donut:{"titulo":"máx. 44","segmentos":[{"n":"máx. 22","v":número>0,"cuando":"palabra"}] (2 a 5)}
@@ -107,7 +109,9 @@ RECURSOS ESPECIALES (opcionales; la MAYORÍA de los vídeos NO los lleva: úsalo
   Las líneas «ok» y «nota» son respuestas cortas de apoyo sin cifras («Listo», «Instalado»). Para temas de finanzas normales NO la uses.
 - sello (campo extra de una escena «metafora»): "sello":"máx. 14, p. ej. GRATIS". Sello inclinado que cae como un tampón. SOLO si el post dice que algo es gratis, nuevo o está en oferta real.
 - acento: dentro de los títulos de pantalla (campo «titulo» de metafora, pasos, checklist, ranking, lista…) puedes poner UNA palabra entre asteriscos, *así*, para que salga en cursiva serif de color. Máximo una palabra por escena y en pocas escenas del vídeo; no la pongas en el campo «voz».
-- "subs":"recuadro" (campo del guion, junto a «tema»): la palabra que se está diciendo va en un recuadro de color en vez de subrayada. Úsalo solo en vídeos de herramientas, trucos o tutoriales; en el resto, no pongas «subs».
+- subtítulos: no pongas «subs» (el estilo rota solo de un vídeo a otro); "subs":"recuadro" solo si es un vídeo de herramientas o tutorial. «subs_pos»:"abajo" (campo de una escena) los baja: úsalo en 1 o 2 escenas para variar (las de móvil y ordenador ya los llevan abajo).
+- frase: {"kicker":"máx. 24, opcional"} solo la voz, con las palabras enormes en medio de la pantalla. Para el golpe o la conclusión del vídeo: como máximo 1 por vídeo y con una «voz» corta (máx. 12 palabras).
+- Los recursos de dispositivos (app_movil, ordenador) van SOLO en los vídeos en que el tema pasa de verdad en una pantalla; la mayoría de vídeos no los lleva y nunca más de 2 escenas.
 - versus: {"ronda":{"n":"1","titulo":"máx. 30, p. ej. ANTES DE ENTRAR"},"novato":{"accion":"__ACCIONES__","texto":"máx. 36","etiqueta":"máx. 28, opcional","chip":"máx. 12, opcional","tono":"acc|up|down|warn"},"pro":{ …igual… },"cuando_pro":"palabra en la que entra el pro"}
   dos paneles apilados con muñecos 2D animados: arriba el NOVATO (fondo gris), abajo el PRO. Úsala SOLO para un post que compara dos maneras de hacer algo (novato contra pro, error contra buena práctica, antes y después):
   una escena «versus» por ronda (2 o 3 rondas en el vídeo). La «voz» cuenta primero lo del novato y luego lo del pro (pon «cuando_pro» en la palabra donde empieza el pro). Acciones de los muñecos (elige la que ilustre cada texto):
@@ -115,6 +119,40 @@ __LISTA_ACCIONES__
   El texto de cada panel es una frase corta de conducta, nunca una promesa («Escribe su plan antes», no «Gana siempre»). Una «etiqueta» con cifra solo si la cifra viene del post. En el mismo vídeo no repitas la misma acción más de dos veces.
 - movil: {"titulo":"máx. 20, nombre de la app","mensajes":[{"de":"yo|ia","t":"máx. 70","cuando":"palabra"}] (2 a 5),"sello":"máx. 14, opcional, p. ej. SATURADO","cuando_sello":"palabra"}
   pantalla de móvil con una conversación que se escribe sola. SOLO si el post trata de una conversación, pregunta-respuesta o consejo recibido; los mensajes se copian o resumen del post, nunca se inventan respuestas de una IA o de un experto.
+- app_movil: {"titulo":"máx. 40, opcional","app":"máx. 16, nombre genérico, p. ej. Mi banco","saldo":{"etiqueta":"máx. 20","valor":"máx. 10"},"filas":[{"t":"máx. 20","v":"máx. 10","tono":"up|down|acc, opcional","cuando":"palabra"}] (2 a 4),"boton":"máx. 18, opcional","cuando_boton":"palabra","chips":[{"t":"máx. 12","cuando":"palabra"}] (1 a 3, opcional)}
+  móvil pequeño en 3D con una pantalla de app genérica y etiquetas flotantes. Para lo que pasa en el móvil: cuenta, gastos, suscripciones, inversión. Nunca el nombre de un banco o una app real; cifras solo del post.
+- ordenador: {"titulo":"máx. 40, opcional","url":"máx. 24, opcional, inventada y genérica","cabecera":"máx. 30","filas":[igual que en app_movil] (2 a 4),"movil":{"etiqueta":"máx. 20","valor":"máx. 10"} (opcional),"chips":[igual que en app_movil] (opcional)}
+  ventana de ordenador con un móvil pequeño encima y etiquetas flotantes. Para comparar o resumir cifras como en una web o una hoja. Nunca una web real; cifras solo del post.
+- RECUADROS FLOTANTES (enjambre, conexiones, ventanas, montaje, orbita): recursos 3D de tarjetitas que flotan. Usa COMO MÁXIMO 1 o 2 por vídeo, solo si la idea encaja, y alterna: no repitas siempre el mismo. Iconos disponibles: __ICONOS__
+- enjambre: {"titulo":"máx. 36, opcional","tarjetas":[{"t":"máx. 18","v":"máx. 10, opcional","icono":"icono","tono":"acc|acc2|up|down|warn","cuando":"palabra"}] (3 a 6)}
+  nube de tarjetas en profundidad; las nombradas vuelan al frente. Para «hay muchas cosas»: muchas opciones, gastos pequeños, tipos de algo.
+- conexiones: {"titulo":"máx. 36, opcional","arriba":{"etiqueta":"máx. 16","nodos":[{"icono":"icono","t":"máx. 11"}] (2 a 4)},"abajo":{igual},"enlaces":[{"de":0,"a":0,"ok":true,"cuando":"palabra"}] (1 a 4)}
+  los pasos de arriba y las opciones de abajo («de» = posición abajo, «a» = posición arriba, desde 0), unidos con ✓ o ✕. Para qué encaja con qué.
+- ventanas: {"titulo":"máx. 36, opcional","ventanas":[{"nombre":"máx. 20","etiqueta":"máx. 24","mal":true,"items":[{"icono":"icono","t":"máx. 10"}] (2 a 4),"cuando":"palabra"}] (2 o 3)}
+  ventanitas flotantes con sello ✓ o ✕. Para tres errores, tres casos o antes y después.
+- montaje: {"nombre":"máx. 20, p. ej. TU PLAN","final":"máx. 14, p. ej. Listo","pasos":[{"t":"máx. 16","icono":"icono","items":["máx. 22"] (2 a 3),"cuando":"palabra"}] (2 a 4)}
+  se construye algo pieza a pieza. Para un método o un plan; la «voz» debe ser larga (un paso cada 3 s o más).
+- orbita: {"titulo":"máx. 36, opcional","centro":{"icono":"icono","t":"máx. 12"},"satelites":[{"icono":"icono","t":"máx. 12","v":"máx. 8, opcional","tono":"acc","cuando":"palabra"}] (3 a 6)}
+  una idea en el centro y lo que depende de ella girando alrededor. Para «todo gira en torno a…» o la conclusión.
+- MUNDOS VISUALES (chat_historia, contador_compuesto, expediente, panel_led, cartel, niveles, comic_dias, cuaderno, metro, cartas, recorte, escritorio90, isla): cada uno cambia por completo el aspecto de la escena. Usa de 2 a 4 por vídeo ELEGIDOS SEGÚN EL TEMA, sin repetir ninguno en el mismo vídeo y sin calcar la combinación del anterior:
+    noticia de mercado → panel_led, recorte, comic_dias · caída o miedo → comic_dias, expediente, cartel · estafa o caso histórico → expediente, cartas, escritorio90
+    mito o error común → cartel, cartas, chat_historia · plan o primeros pasos → metro, niveles, cuaderno · ahorro y largo plazo → contador_compuesto, isla, cuaderno, chat_historia
+  Todos llevan cifras y textos SOLO del post: nunca inventes un dato para rellenar un formato; si no encaja con lo que hay, elige otro.
+- ambiente: {"estilo":"auto","grupo":"noticia|alerta|ahorro|plan|educativo","titulo":"máx. 34","cifra":"máx. 9, opcional","cuando_cifra":"palabra","puntos":[{"t":"máx. 32","cuando":"palabra"}] (2 a 4; máximo 3 si hay cifra)}
+  tarjetas sobre uno de 100 fondos y estilos distintos. Usa 1 o 2 en CADA vídeo para que no se parezcan entre sí; deja «estilo» en «auto» y elige el «grupo» que encaje con el tema.
+- chat_historia: {"contacto":"máx. 14, p. ej. Mamá","mensajes":[{"de":"ella|yo","t":"máx. 60","cuando":"palabra"}] (2 a 5)}  conversación a pantalla grande con una persona cercana.
+- contador_compuesto: {"titulo":"máx. 30","mensual":100,"interes":7,"anios":20,"hitos":[{"anio":10,"cuando":"palabra"},{"anio":20,"cuando":"palabra"}]}  cifra que crece año a año; el interés es un SUPUESTO (0 a 12) y la «voz» lo dice. Solo si el post habla de ahorro periódico.
+- expediente: {"fecha":"máx. 9, p. ej. 2008","subtitulo":"máx. 34","pistas":[{"t":"máx. 36","cuando":"palabra"}] (2 o 3),"sello":"máx. 22","cuando_sello":"palabra"}  archivo de un caso con lluvia y sello rojo.
+- panel_led: {"titulo":"máx. 22","filas":[{"n":"máx. 12","v":"máx. 10","c":"cambio, máx. 9","sube":true,"cuando":"palabra"}] (2 a 5),"cinta":"máx. 70, di aquí la fecha y la fuente"}  panel de bolsa luminoso.
+- cartel: {"numero":"máx. 7, cifra grande","mito":"máx. 48","verdad":"máx. 70","cuando":"palabra en la que se rompe el mito"}  póster que parte la cifra y enseña la realidad.
+- niveles: {"titulo":"máx. 22","niveles":[{"t":"máx. 26","cuando":"palabra"}] (3 o 4),"meta":"máx. 16","cuando_meta":"palabra"}  videojuego de 8 bits que se sube nivel a nivel.
+- comic_dias: {"titulo":"máx. 28","vinetas":[{"dia":"máx. 10","t":"máx. 34","cara":"feliz|normal|nervioso|panico|calma","cuando":"palabra"}] (3 o 4)}  viñetas con la cara del inversor.
+- cuaderno: {"titulo":"máx. 36","lineas":[{"t":"máx. 34","cuando":"palabra"}] (2 a 4),"sello":"máx. 12","cuando_sello":"palabra"}  hoja de cuaderno escrita a mano.
+- metro: {"titulo":"máx. 30","estaciones":[{"t":"máx. 24","cuando":"palabra"}] (3 a 5)}  mapa de metro: la ruta de un plan.
+- cartas: {"titulo":"máx. 30","cartas":[{"t":"máx. 40","icono":"icono","cuando":"palabra"}] (exactamente 3)}  tres cartas boca abajo que se destapan.
+- recorte: {"cabecera":"máx. 20","titular":"máx. 12","cifra":"máx. 9","detalle":"máx. 70","sello":"máx. 10, p. ej. la fuente","cuando_cifra":"palabra","cuando_detalle":"palabra"}  portada de periódico recortada.
+- escritorio90: {"archivo":"máx. 24","pasos":[{"t":"máx. 30","cuando":"palabra"}] (2 a 4),"aviso":"máx. 54","cuando_aviso":"palabra"}  ordenador antiguo que «instala» pasos y salta un aviso.
+- isla: {"titulo":"máx. 30","etapas":[{"t":"máx. 18","cuando":"palabra"}] (exactamente 3)}  isla de bloques en 3D que crece: lo que se construye con tiempo.
 - calendario: {"titulo":"máx. 30","etiqueta":"máx. 24, opcional","marcas":[{"dia":0-6,"tipo":"ok|fallo","cuando":"palabra"}] (1 a 7, el día 0 es lunes),"pie":"máx. 40, opcional"}
   semana con casillas que se marcan (✓ cumplido, ✕ fallo). SOLO para constancia, hábito o aportaciones periódicas; sin cifras que no estén en el post.
 - panel: {"titulo":"máx. 30","busqueda":"máx. 36, opcional","items":[{"n":"máx. 28","valor":"cifra EXACTA del post, máx. 10, con coma decimal y sin puntos de miles (p. ej. «2,4 M»)","sub":"máx. 20","badge":"máx. 8","tono":"acc|up|down|warn","cuando":"palabra"}] (2 a 4)}
@@ -135,7 +173,7 @@ El «tema» fija el color: cripto, bolsa (acciones), alerta (riesgos y errores),
 """
 
 
-FIGURAS_3D = ["barras3d", "donut3d", "esfera3d", "velas3d", "moneda3d", "animal3d", "lingotes3d", "linea3d", "escudo3d", "ciudad3d"]
+FIGURAS_3D = ["barras3d", "montones3d", "donut3d", "esfera3d", "velas3d", "moneda3d", "animal3d", "lingotes3d", "linea3d", "escudo3d", "ciudad3d"]
 
 
 def sugerencia_3d(post):
@@ -217,7 +255,20 @@ def problemas_retencion(sb):
     return out
 
 
-MAX_PALABRAS_OFERTA = 125   # ~45 s hablados: casi nadie llega al final de un vídeo largo, y ahí está el «Comenta X»
+MAX_PALABRAS_OFERTA = 150   # ~55-60 s hablados: con oferta, no más largo (el «Comenta X» está al final)
+MIN_PALABRAS_VOZ = 125      # ~50 s hablados a unas 160 palabras/min (medido); el usuario pidió mínimo 50 s por vídeo
+MAX_PALABRAS_VOZ = 190      # ~70 s: más allá, se hace largo
+
+
+def problemas_duracion(sb):
+    """El vídeo debe durar de media un minuto (mínimo 50 s). Cuenta las «voz» sin el cierre, que lo escribe el código."""
+    n = sum(len(str(e.get("voz") or "").split()) for e in sb.get("escenas", [])[:-1])
+    if n < MIN_PALABRAS_VOZ:
+        return [f"el guion es demasiado corto: {n} palabras de «voz» antes del cierre y hacen falta al menos {MIN_PALABRAS_VOZ} "
+                f"(unos 50 s). Amplía explicando mejor cada idea y añade un ejemplo con números sencillos; no metas relleno"]
+    if n > MAX_PALABRAS_VOZ:
+        return [f"el guion es demasiado largo: {n} palabras de «voz» antes del cierre y el máximo es {MAX_PALABRAS_VOZ} (unos 70 s)"]
+    return []
 
 
 def problemas_oferta(sb, post):
@@ -266,7 +317,7 @@ def crear(post, cliente=None, intentos=3):
             esc[-1] = cierre(post, esc[-1])        # el cta lo decide la marca (y la oferta del post), no la IA
         try:
             sb = validar(sb)
-            problemas = fidelidad.comprobar(sb, fuente, post.get("chart")) + problemas_oferta(sb, post) + problemas_retencion(sb)
+            problemas = fidelidad.comprobar(sb, fuente, post.get("chart")) + problemas_oferta(sb, post) + problemas_retencion(sb) + problemas_duracion(sb)
         except ValueError as e:
             problemas = [l.strip(" -") for l in str(e).splitlines()[1:]] or [str(e)]
         if not problemas:

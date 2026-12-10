@@ -5,6 +5,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "caja"))
 import storyboard_ia  # noqa: E402
+
+storyboard_ia.MIN_PALABRAS_VOZ = 0   # estos guiones de prueba son cortos a propósito (la duración se prueba en test_duracion.py)
 from escenas import ESCENAS, Ctx  # noqa: E402
 from guion import lineas, validar  # noqa: E402
 from paletas import paleta  # noqa: E402

@@ -52,8 +52,13 @@ def validar(sb):
     modo = sb.get("avatar", "profesor")
     if modo not in ("profesor", "rubio", "ambos"):
         errores.append("«avatar» debe ser «profesor», «rubio» o «ambos» (los dos, para conversaciones)")
-    if sb.get("subs", "subrayado") not in ("subrayado", "recuadro"):
-        errores.append("«subs» debe ser «subrayado» (por defecto) o «recuadro» (la palabra activa en un cuadro de color)")
+    if sb.get("subs", "subrayado") not in ("subrayado", "relleno", "recuadro"):
+        errores.append("«subs» debe ser «subrayado», «relleno» (lo dicho se queda en color) o «recuadro» (la palabra activa en un cuadro de color)")
+    for e in [sb] + [x for x in sb.get("escenas") or [] if isinstance(x, dict)]:
+        if e.get("subs_pos", "arriba") not in ("arriba", "abajo"):
+            errores.append("«subs_pos» debe ser «arriba» o «abajo»")
+    if sb.get("fondo", "suave") not in ("suave", "panel"):
+        errores.append("«fondo» debe ser «suave» (por defecto) o «panel» (rejilla y marcos)")
     v = sb.get("etiqueta")
     if v is not None and (not isinstance(v, str) or not v or len(v) > 24):
         errores.append("«etiqueta» debe ser un texto de hasta 24 caracteres")
@@ -96,6 +101,10 @@ def validar(sb):
             err(f"la «voz» del gancho tiene {len(voz.split())} palabras: máximo {MAX_PALABRAS_GANCHO} (se dice en menos de 3 segundos)")
         elif e["tipo"] == "gancho" and norm_espacios(voz).lstrip("¡¿ ").startswith(APERTURAS_PROHIBIDAS):
             err("el gancho no puede empezar con «Hola», «¿Sabías que…?», «En este vídeo…», «Hoy vamos a hablar de…» ni fórmulas genéricas: empieza directo con el golpe")
+        elif e["tipo"] == "gancho" and any(j in norm_espacios(voz) for j in JERGA_EN_GANCHO):
+            err("el gancho tiene jerga que un espectador frío no entiende en 2 segundos (cartera de pedidos, capitalización, MSCI…): empieza por el tema o el hecho que cualquiera entienda y deja el término técnico para la segunda escena")
+        elif e["tipo"] == "gancho" and sb.get("serie_top") and "top" not in norm_espacios(voz):
+            err("en una serie, el gancho de cada parte nombra la serie (p. ej. «Top diez acciones de defensa. Parte uno»): quien no sabe de qué va hace scroll")
         ESCENAS[e["tipo"]][1](e, err)
     vistos = {}
     for i, e in enumerate(esc, 1):          # la misma animación dos veces en un vídeo se nota: cada metáfora, una sola vez
@@ -129,6 +138,8 @@ def voz_cta(e, cfg):
 
 
 MAX_PALABRAS_GANCHO = 15
+JERGA_EN_GANCHO = ("cartera de pedidos", "capitalizacion", "ticker", "msci", "ebitda", "bpa", "backlog", "per de", "spread", "apalanca",
+                   "deriva", "indice bursatil", "diferencial")      # términos que no se entienden a la primera: van en la 2.ª escena
 APERTURAS_PROHIBIDAS = ("hola", "sabias que", "en este video", "hoy vamos", "hoy hablamos", "hoy hablaremos", "hoy te cuento", "hoy te ensenare",
                         "te ensenare", "te voy a ensenar", "te ensenio", "bienvenid", "buenas", "vamos a ver",
                         "en este ejemplo", "en este caso", "en este articulo", "en este post", "supon que", "imagina que", "como sabras")

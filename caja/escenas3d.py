@@ -15,9 +15,14 @@ R.setPixelRatio(1); R.setSize(%(w)d, %(h)d, false);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#ffffff";
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(36, %(w)d / %(h)d, 0.1, 100);
-scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+scene.add(new THREE.AmbientLight(0xffffff, 0.45));
 const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(4, 8, 6); scene.add(sun);
 const rim = new THREE.DirectionalLight(0x67D4E8, 1.1); rim.position.set(-6, 3, -4); scene.add(rim);
+// «plató» de estudio generado aquí mismo (sin archivos externos): da reflejos reales al metal y a las superficies pulidas
+{ const plato = new THREE.Scene(); plato.background = new THREE.Color("#101a38");
+  const panel = (w, h, col, fuerza, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(col).multiplyScalar(fuerza), side: THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); plato.add(m); };
+  panel(9, 4, "#ffffff", 3.2, 0, 9, 3); panel(3, 9, "#fff0d2", 2.6, 9, 2, 3); panel(3, 9, "#9fc4ff", 2.2, -9, 2, 1); panel(12, 2, "#ffffff", 1.3, 0, 1, 10); panel(10, 5, "#67D4E8", .8, 0, 3, -10);
+  const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(plato, 0.04).texture; scene.environmentIntensity = 0.6; }
 const ease = {out: k => 1 - Math.pow(1 - k, 3), back: k => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); }};
 const clamp = (k) => Math.min(Math.max(k, 0), 1);
 const billboards = [];
@@ -38,7 +43,7 @@ FIN = "\nlisto = true; dibujar(ultimo);\n"
 
 BARRAS = """
 const D = %(datos)s;
-const n = D.items.length, sep = Math.min(1.9, 7.2 / n), alto = 4.2;
+const n = D.items.length, sep = Math.min(1.9, 7.2 / n), alto = 3.3;   // deja sitio arriba para la cifra de la barra más alta
 const suelo = new THREE.Mesh(new THREE.BoxGeometry(n * sep + 1.2, 0.16, 3), new THREE.MeshStandardMaterial({color: css("--raised"), roughness: .6}));
 suelo.position.y = -0.08; scene.add(suelo);
 const grid = new THREE.GridHelper(n * sep + 1.2, n * 2, css("--border"), css("--border")); grid.position.y = 0.01; grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
@@ -53,7 +58,7 @@ const barras = D.items.map((x, i) => {
 function frame(t) {
   const tt = clamp((t - D.t0) / D.dur), a = -0.55 + 0.85 * ease.out(tt);
   const r = 9.6 + (n - 3) * 0.6;
-  cam.position.set(Math.sin(a) * r, 4.6 - 1.2 * tt, Math.cos(a) * r); cam.lookAt(0, 1.2, 0);
+  cam.position.set(Math.sin(a) * r, 4.6 - 1.2 * tt, Math.cos(a) * r); cam.lookAt(0, 1.65, 0);
   barras.forEach(b => {
     const k = ease.out(clamp((t - b.t0) / 0.9)), alt = Math.max(b.h * k, 0.001);
     b.m.scale.y = alt; b.m.position.y = alt / 2; b.v.position.set(b.m.position.x, alt + 0.55, 0.2);
@@ -139,3 +144,4 @@ ESCENAS.update({"barras3d": (e_barras3d, v_barras), "moneda3d": (e_moneda3d, v_m
 
 import escenas3d_mas  # noqa: E402,F401  (donut3d, esfera3d, velas3d)
 import escenas3d_nicho  # noqa: E402,F401  (animal3d: toro y oso, lingotes3d, linea3d, escudo3d, ciudad3d)
+import escenas3d_pro  # noqa: E402,F401  (montones3d)

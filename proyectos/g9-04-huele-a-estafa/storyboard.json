@@ -1,0 +1,119 @@
+{
+ "tema": "alerta",
+ "tipo_post": "datos",
+ "avatar": "rubio",
+ "etiqueta": "ESTAFAS · ALERTA",
+ "serie_top": false,
+ "ilustrativo": true,
+ "subs": "subrayado",
+ "escenas": [
+  {
+   "tipo": "gancho",
+   "voz": "Si te prometen ganar dinero todos los meses, corre. Te explico por qué.",
+   "texto": "HUELE A ESTAFA",
+   "resalte": "ESTAFA",
+   "kicker": "ANTES DE METER UN EURO",
+   "icono": "ninguno",
+   "grafico": "ninguno",
+   "apertura": "zoom3d",
+   "figura3d": "escudo"
+  },
+  {
+   "tipo": "expediente",
+   "fecha": "2008",
+   "subtitulo": "El caso Madoff",
+   "sello": "Era mentira",
+   "voz": "En dos mil ocho cayó Bernard Madoff. Durante años enseñó ganancias casi iguales cada mes. Sus clientes eran bancos y gente muy lista. No había inversión: pagaba a unos con el dinero de otros.",
+   "pistas": [
+    {
+     "t": "Ganancias iguales cada mes",
+     "cuando": "ganancias"
+    },
+    {
+     "t": "Hasta bancos picaron",
+     "cuando": "bancos"
+    },
+    {
+     "t": "Pagaba a unos con otros",
+     "cuando": "pagaba"
+    }
+   ],
+   "cuando_sello": "otros"
+  },
+  {
+   "tipo": "cartas",
+   "titulo": "Tres señales de alarma",
+   "voz": "Hay tres cartas que lo delatan. La primera, te aseguran que no vas a perder. La segunda, te meten prisa para entrar hoy. Y la tercera, ganas más si traes a tus amigos.",
+   "cartas": [
+    {
+     "t": "Te aseguran que no pierdes",
+     "icono": "escudo",
+     "cuando": "primera"
+    },
+    {
+     "t": "Te meten prisa",
+     "icono": "reloj",
+     "cuando": "segunda"
+    },
+    {
+     "t": "Ganas más si traes amigos",
+     "icono": "persona",
+     "cuando": "tercera"
+    }
+   ]
+  },
+  {
+   "tipo": "escritorio90",
+   "archivo": "dinero_facil.exe",
+   "aviso": "No podrás sacar tu dinero cuando quieras",
+   "voz": "El guion suele ser así. Te dejan entrar con poco. Te enseñan una pantalla con beneficios. Te piden que metas más. Y cuando quieres sacarlo, no puedes.",
+   "pasos": [
+    {
+     "t": "Entras con poco",
+     "cuando": "entrar"
+    },
+    {
+     "t": "Ves beneficios en pantalla",
+     "cuando": "pantalla"
+    },
+    {
+     "t": "Te piden meter más",
+     "cuando": "metas"
+    }
+   ],
+   "cuando_aviso": "sacarlo"
+  },
+  {
+   "tipo": "niveles",
+   "titulo": "Cómo defenderte",
+   "meta": "A salvo",
+   "voz": "Para defenderte, tres pasos. Busca la empresa en el registro del regulador. Desconfía de quien te escribe sin que lo pidas. Y nunca mandes dinero con prisas.",
+   "niveles": [
+    {
+     "t": "Mira el registro",
+     "cuando": "registro"
+    },
+    {
+     "t": "Desconfía de mensajes",
+     "cuando": "Desconfía"
+    },
+    {
+     "t": "Nunca con prisas",
+     "cuando": "nunca"
+    }
+   ]
+  },
+  {
+   "tipo": "frase",
+   "kicker": "RECUERDA",
+   "voz": "Si algo suena demasiado bueno para ser verdad, casi siempre es porque no lo es. Antes de pagar nada pregunta a alguien de confianza."
+  },
+  {
+   "tipo": "cta",
+   "comenta": {
+    "que": "si te han intentado estafar",
+    "sigue": "para que no te pillen"
+   }
+  }
+ ]
+}

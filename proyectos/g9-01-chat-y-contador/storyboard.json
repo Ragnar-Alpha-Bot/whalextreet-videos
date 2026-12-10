@@ -1,0 +1,33 @@
+{
+  "tema": "bolsa",
+  "tipo_post": "datos",
+  "avatar": "rubio",
+  "etiqueta": "AHORRO · EJEMPLO",
+  "serie_top": false,
+  "ilustrativo": true,
+  "subs": "recuadro",
+  "escenas": [
+    {"tipo": "gancho", "voz": "Mi madre me pregunta si cien euros al mes sirven de algo.", "texto": "¿100 € AL MES SIRVEN?", "resalte": "SIRVEN?", "kicker": "ME ESCRIBE MI MADRE", "icono": "ninguno", "grafico": "ninguno", "apertura": "zoom3d", "figura3d": "monedas"},
+    {"tipo": "chat_historia", "contacto": "Mamá",
+     "voz": "Me escribe: hijo, ¿ahorrar cien euros al mes sirve de algo? Le digo que depende del tiempo. ¿Y si aguanto veinte años? Pues habrás puesto veinticuatro mil euros de tu bolsillo.",
+     "mensajes": [
+       {"de": "ella", "t": "Hijo, ¿ahorrar 100 € al mes sirve de algo?", "cuando": "hijo"},
+       {"de": "yo", "t": "Depende del tiempo que aguantes", "cuando": "depende"},
+       {"de": "ella", "t": "¿Y si aguanto 20 años?", "cuando": "aguanto"},
+       {"de": "yo", "t": "Habrás puesto 24.000 € de tu bolsillo", "cuando": "Pues"}
+     ]},
+    {"tipo": "contador_compuesto", "titulo": "AHORA *MIRA* ESTO", "mensual": 100, "interes": 7, "anios": 20,
+     "voz": "Pero mira esto. Si ese dinero creciera un siete por ciento al año, a los diez años tendrías unos diecisiete mil euros. Y a los veinte, unos cincuenta y dos mil. Más de la mitad serían intereses que generan más intereses.",
+     "hitos": [{"anio": 10, "cuando": "diez"}, {"anio": 20, "cuando": "veinte"}]},
+    {"tipo": "chat_historia", "contacto": "Mamá",
+     "voz": "Y mi madre, que es muy lista: ¿eso está asegurado? No. Hay años en los que se pierde dinero. Entonces, ¿qué hago primero? Un colchón para imprevistos. Y después, invierte solo lo que no vayas a necesitar en muchos años.",
+     "mensajes": [
+       {"de": "ella", "t": "¿Y eso está asegurado?", "cuando": "eso"},
+       {"de": "yo", "t": "No. Hay años en los que se pierde dinero", "cuando": "No"},
+       {"de": "ella", "t": "¿Entonces qué hago primero?", "cuando": "Entonces"},
+       {"de": "yo", "t": "Un colchón para imprevistos", "cuando": "colchón"}
+     ]},
+    {"tipo": "frase", "kicker": "OJO", "voz": "Es un ejemplo para aprender, no una recomendación. La inflación y las comisiones también restan. Lo importante no es empezar con mucho, sino aguantar sin tocarlo."},
+    {"tipo": "cta", "comenta": {"que": "cuánto ahorras al mes", "sigue": "para más ejemplos así"}}
+  ]
+}

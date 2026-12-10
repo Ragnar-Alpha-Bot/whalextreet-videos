@@ -146,5 +146,25 @@ def e_checklist(c, d):
     return html, js
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# FRASE: solo la voz, con las palabras enormes en medio de la pantalla (las pinta el motor con los subtítulos)
+# ---------------------------------------------------------------------------------------------------------------------
+def v_frase(d, err):
+    _txt(d, "kicker", err, 24, req=False)
+
+
+def e_frase(c, d):
+    k = (f'<div style="text-align:center;margin-top:{c.px(40)}"><span id="{c.pf}k" class="chip h" style="font-size:{c.fs(36)};--c:var(--acc)">{esc(d["kicker"])}</span></div>'
+         if d.get("kicker") else "")
+    html = (f'<div style="position:relative;height:100%">{k}<div id="{c.pf}ln" class="linea" style="position:absolute;left:50%;margin-left:-{c.px(140)};'
+            f'top:{c.px(880)};width:{c.px(280)}"></div></div>')
+    js = [fromTo(f"#{c.pf}ln", {"scaleX": 0}, {"scaleX": 1, "duration": .5, "ease": "power3.out"}, c.t0 + .15)]
+    if k:
+        js.append(fromTo(f"#{c.pf}k", {"opacity": 0, "scale": .6}, {"opacity": 1, "scale": 1, "duration": .4, "ease": "back.out(2.4)"}, c.t0 + .1))
+    c.snd(c.t0 + .1, "impact", .35)
+    return html, js
+
+
+ESCENAS["frase"] = (e_frase, v_frase)
 ESCENAS["pasos"] = (e_pasos, v_pasos)
 ESCENAS["checklist"] = (e_checklist, v_checklist)

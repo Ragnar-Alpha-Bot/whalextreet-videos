@@ -58,6 +58,13 @@ def trocear(texto, cfg=None):
     return res
 
 
+def trocear_linea(clave, texto, cfg=None):
+    """Como trocear(), pero el gancho (l1) va de un tirón: es corto y un cambio de voz a mitad se nota muchísimo."""
+    if clave == "l1":
+        return [(" ".join(texto.split()), 0.0)]
+    return trocear(texto, cfg)
+
+
 # ---- Control de calidad: una voz sintética a veces se «come» media frase o devuelve casi silencio ----
 SEG_MIN_POR_PALABRA = 0.2   # nadie dice más de 5 palabras por segundo
 ACTIVO_MIN = 0.12           # al menos el 12 % de las muestras debe tener voz

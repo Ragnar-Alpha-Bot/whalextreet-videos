@@ -19,6 +19,8 @@ for k in ("GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
 import desde_post  # noqa: E402
 import fidelidad  # noqa: E402
 import storyboard_ia as S  # noqa: E402
+
+S.MIN_PALABRAS_VOZ = 0   # guiones de prueba cortos a propósito (la duración se prueba en test_duracion.py)
 import telegram_envio  # noqa: E402
 
 fallos = []
