@@ -23,3 +23,7 @@ proyectos/post-*/
 post.json
 proyectos/_vista/
 proyectos/*/pipeline*.log
+
+radar_app/telegram.txt
+radar_app/informes/
+scratchpad/

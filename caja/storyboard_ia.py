@@ -38,7 +38,7 @@ REGLAS DE LA MARCA (innegociables)
 
 ESTRUCTURA
 - Entre 5 y 8 escenas. La PRIMERA es siempre un «gancho»; la ÚLTIMA siempre {"tipo": "cta"}. En medio, las que encajen con el contenido.
-- Objetivo: 30-45 segundos hablados en total (90-130 palabras entre todas las «voz»).
+- Objetivo: UN MINUTO hablado, MÍNIMO 50 segundos (ideal 55-70 s): entre 125 y 170 palabras entre todas las «voz» (sin contar el cierre, que lo pone el código). Un vídeo de 30 s va tan deprisa que no se entiende: explica con calma cada idea, da un ejemplo con números sencillos y deja respirar el ritmo. Nada de relleno: más tiempo = más claridad, no más palabras vacías.
 - Cada escena lleva «voz»: lo que se locuta, en español de España natural y hablado. Sin emojis, hashtags ni URLs. Escribe en letra los números
   pequeños y las siglas difíciles de leer en voz alta (en pantalla sí van en cifras). Máx. 300 caracteres por «voz».
 - GANCHO (pauta de la marca, OBLIGATORIO y BRUTAL: tiene que hacer PARAR el vídeo en 2 segundos; si no lo consigue, reescríbelo): lo más importante del vídeo. Eres un copywriter experto en contenido viral de finanzas, bolsa, trading y cripto. Los 2 primeros segundos
@@ -134,6 +134,25 @@ __LISTA_ACCIONES__
   se construye algo pieza a pieza. Para un método o un plan; la «voz» debe ser larga (un paso cada 3 s o más).
 - orbita: {"titulo":"máx. 36, opcional","centro":{"icono":"icono","t":"máx. 12"},"satelites":[{"icono":"icono","t":"máx. 12","v":"máx. 8, opcional","tono":"acc","cuando":"palabra"}] (3 a 6)}
   una idea en el centro y lo que depende de ella girando alrededor. Para «todo gira en torno a…» o la conclusión.
+- MUNDOS VISUALES (chat_historia, contador_compuesto, expediente, panel_led, cartel, niveles, comic_dias, cuaderno, metro, cartas, recorte, escritorio90, isla): cada uno cambia por completo el aspecto de la escena. Usa de 2 a 4 por vídeo ELEGIDOS SEGÚN EL TEMA, sin repetir ninguno en el mismo vídeo y sin calcar la combinación del anterior:
+    noticia de mercado → panel_led, recorte, comic_dias · caída o miedo → comic_dias, expediente, cartel · estafa o caso histórico → expediente, cartas, escritorio90
+    mito o error común → cartel, cartas, chat_historia · plan o primeros pasos → metro, niveles, cuaderno · ahorro y largo plazo → contador_compuesto, isla, cuaderno, chat_historia
+  Todos llevan cifras y textos SOLO del post: nunca inventes un dato para rellenar un formato; si no encaja con lo que hay, elige otro.
+- ambiente: {"estilo":"auto","grupo":"noticia|alerta|ahorro|plan|educativo","titulo":"máx. 34","cifra":"máx. 9, opcional","cuando_cifra":"palabra","puntos":[{"t":"máx. 32","cuando":"palabra"}] (2 a 4; máximo 3 si hay cifra)}
+  tarjetas sobre uno de 100 fondos y estilos distintos. Usa 1 o 2 en CADA vídeo para que no se parezcan entre sí; deja «estilo» en «auto» y elige el «grupo» que encaje con el tema.
+- chat_historia: {"contacto":"máx. 14, p. ej. Mamá","mensajes":[{"de":"ella|yo","t":"máx. 60","cuando":"palabra"}] (2 a 5)}  conversación a pantalla grande con una persona cercana.
+- contador_compuesto: {"titulo":"máx. 30","mensual":100,"interes":7,"anios":20,"hitos":[{"anio":10,"cuando":"palabra"},{"anio":20,"cuando":"palabra"}]}  cifra que crece año a año; el interés es un SUPUESTO (0 a 12) y la «voz» lo dice. Solo si el post habla de ahorro periódico.
+- expediente: {"fecha":"máx. 9, p. ej. 2008","subtitulo":"máx. 34","pistas":[{"t":"máx. 36","cuando":"palabra"}] (2 o 3),"sello":"máx. 22","cuando_sello":"palabra"}  archivo de un caso con lluvia y sello rojo.
+- panel_led: {"titulo":"máx. 22","filas":[{"n":"máx. 12","v":"máx. 10","c":"cambio, máx. 9","sube":true,"cuando":"palabra"}] (2 a 5),"cinta":"máx. 70, di aquí la fecha y la fuente"}  panel de bolsa luminoso.
+- cartel: {"numero":"máx. 7, cifra grande","mito":"máx. 48","verdad":"máx. 70","cuando":"palabra en la que se rompe el mito"}  póster que parte la cifra y enseña la realidad.
+- niveles: {"titulo":"máx. 22","niveles":[{"t":"máx. 26","cuando":"palabra"}] (3 o 4),"meta":"máx. 16","cuando_meta":"palabra"}  videojuego de 8 bits que se sube nivel a nivel.
+- comic_dias: {"titulo":"máx. 28","vinetas":[{"dia":"máx. 10","t":"máx. 34","cara":"feliz|normal|nervioso|panico|calma","cuando":"palabra"}] (3 o 4)}  viñetas con la cara del inversor.
+- cuaderno: {"titulo":"máx. 36","lineas":[{"t":"máx. 34","cuando":"palabra"}] (2 a 4),"sello":"máx. 12","cuando_sello":"palabra"}  hoja de cuaderno escrita a mano.
+- metro: {"titulo":"máx. 30","estaciones":[{"t":"máx. 24","cuando":"palabra"}] (3 a 5)}  mapa de metro: la ruta de un plan.
+- cartas: {"titulo":"máx. 30","cartas":[{"t":"máx. 40","icono":"icono","cuando":"palabra"}] (exactamente 3)}  tres cartas boca abajo que se destapan.
+- recorte: {"cabecera":"máx. 20","titular":"máx. 12","cifra":"máx. 9","detalle":"máx. 70","sello":"máx. 10, p. ej. la fuente","cuando_cifra":"palabra","cuando_detalle":"palabra"}  portada de periódico recortada.
+- escritorio90: {"archivo":"máx. 24","pasos":[{"t":"máx. 30","cuando":"palabra"}] (2 a 4),"aviso":"máx. 54","cuando_aviso":"palabra"}  ordenador antiguo que «instala» pasos y salta un aviso.
+- isla: {"titulo":"máx. 30","etapas":[{"t":"máx. 18","cuando":"palabra"}] (exactamente 3)}  isla de bloques en 3D que crece: lo que se construye con tiempo.
 - calendario: {"titulo":"máx. 30","etiqueta":"máx. 24, opcional","marcas":[{"dia":0-6,"tipo":"ok|fallo","cuando":"palabra"}] (1 a 7, el día 0 es lunes),"pie":"máx. 40, opcional"}
   semana con casillas que se marcan (✓ cumplido, ✕ fallo). SOLO para constancia, hábito o aportaciones periódicas; sin cifras que no estén en el post.
 - panel: {"titulo":"máx. 30","busqueda":"máx. 36, opcional","items":[{"n":"máx. 28","valor":"cifra EXACTA del post, máx. 10, con coma decimal y sin puntos de miles (p. ej. «2,4 M»)","sub":"máx. 20","badge":"máx. 8","tono":"acc|up|down|warn","cuando":"palabra"}] (2 a 4)}
@@ -236,7 +255,20 @@ def problemas_retencion(sb):
     return out
 
 
-MAX_PALABRAS_OFERTA = 125   # ~45 s hablados: casi nadie llega al final de un vídeo largo, y ahí está el «Comenta X»
+MAX_PALABRAS_OFERTA = 150   # ~55-60 s hablados: con oferta, no más largo (el «Comenta X» está al final)
+MIN_PALABRAS_VOZ = 125      # ~50 s hablados a unas 160 palabras/min (medido); el usuario pidió mínimo 50 s por vídeo
+MAX_PALABRAS_VOZ = 190      # ~70 s: más allá, se hace largo
+
+
+def problemas_duracion(sb):
+    """El vídeo debe durar de media un minuto (mínimo 50 s). Cuenta las «voz» sin el cierre, que lo escribe el código."""
+    n = sum(len(str(e.get("voz") or "").split()) for e in sb.get("escenas", [])[:-1])
+    if n < MIN_PALABRAS_VOZ:
+        return [f"el guion es demasiado corto: {n} palabras de «voz» antes del cierre y hacen falta al menos {MIN_PALABRAS_VOZ} "
+                f"(unos 50 s). Amplía explicando mejor cada idea y añade un ejemplo con números sencillos; no metas relleno"]
+    if n > MAX_PALABRAS_VOZ:
+        return [f"el guion es demasiado largo: {n} palabras de «voz» antes del cierre y el máximo es {MAX_PALABRAS_VOZ} (unos 70 s)"]
+    return []
 
 
 def problemas_oferta(sb, post):
@@ -285,7 +317,7 @@ def crear(post, cliente=None, intentos=3):
             esc[-1] = cierre(post, esc[-1])        # el cta lo decide la marca (y la oferta del post), no la IA
         try:
             sb = validar(sb)
-            problemas = fidelidad.comprobar(sb, fuente, post.get("chart")) + problemas_oferta(sb, post) + problemas_retencion(sb)
+            problemas = fidelidad.comprobar(sb, fuente, post.get("chart")) + problemas_oferta(sb, post) + problemas_retencion(sb) + problemas_duracion(sb)
         except ValueError as e:
             problemas = [l.strip(" -") for l in str(e).splitlines()[1:]] or [str(e)]
         if not problemas:

@@ -870,4 +870,7 @@ import escenas_recursos  # noqa: E402,F401  (registra «terminal», «ranking» 
 import escenas_dispositivos  # noqa: E402,F401  (registra «app_movil» y «ordenador»: maquetas de móvil y ventana de ordenador)
 import escenas_flotantes  # noqa: E402,F401  (registra «enjambre», «conexiones», «ventanas», «montaje» y «orbita»: recuadros flotantes en 3D)
 import escenas_versus  # noqa: E402,F401  (registra «versus» con muñecos, «movil», «calendario» y «panel»; el cierre «compartir» se pide desde e_cta)
+import escenas_historia  # noqa: E402,F401  (registra «chat_historia» y «contador_compuesto»)
+import escenas_estilos  # noqa: E402,F401  (registra once mundos visuales: expediente, panel_led, cartel, niveles…)
+import escenas_mundos  # noqa: E402,F401  (registra «ambiente»: 100 aspectos distintos, ver mundos_catalogo.py)
 import escenas_grafico  # noqa: E402,F401  (registra «grafico_pro»: gráfico de línea, área o velas con datos reales, TradingView Lightweight Charts)

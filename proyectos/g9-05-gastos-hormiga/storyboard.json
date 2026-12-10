@@ -1,0 +1,24 @@
+{
+  "tema": "educativo",
+  "tipo_post": "datos",
+  "avatar": "rubio",
+  "etiqueta": "AHORRO · EJEMPLO",
+  "serie_top": false,
+  "ilustrativo": true,
+  "subs": "recuadro",
+  "escenas": [
+    {"tipo": "gancho", "voz": "Se te van más de mil euros al año y no te enteras.", "texto": "¿DÓNDE SE VA?", "resalte": "VA?", "kicker": "TU DINERO", "icono": "ninguno", "grafico": "ninguno", "apertura": "zoom3d", "figura3d": "monedas"},
+    {"tipo": "ambiente", "estilo": "066", "titulo": "Lo que no miras",
+     "voz": "Se llaman gastos hormiga. El café de cada mañana, una suscripción que ya no usas, la comida a domicilio del viernes. Por separado parecen nada. El problema es que nadie los suma, y así pasan desapercibidos mes tras mes.",
+     "puntos": [{"t": "El café de cada mañana", "cuando": "café"}, {"t": "Suscripciones que no usas", "cuando": "suscripción"}, {"t": "Comida a domicilio", "cuando": "comida"}]},
+    {"tipo": "ambiente", "estilo": "014", "titulo": "Haz la cuenta", "cifra": "1.095 €",
+     "voz": "Pero haz la cuenta. Si se te van tres euros al día, son noventa al mes. Y en un año, mil noventa y cinco euros. Un viaje entero, gastado en cosas que ni recuerdas.",
+     "cuando_cifra": "mil",
+     "puntos": [{"t": "3 € al día", "cuando": "tres"}, {"t": "Unos 90 € al mes", "cuando": "noventa"}, {"t": "Un viaje que no haces", "cuando": "viaje"}]},
+    {"tipo": "ambiente", "estilo": "060", "titulo": "Qué hacer hoy",
+     "voz": "No hace falta vivir sin café. Revisa los cargos de tu banco, cancela lo que no usas y aparta ese dinero el mismo día que cobras, antes de que desaparezca sin que te des cuenta.",
+     "puntos": [{"t": "Revisa tus cargos", "cuando": "Revisa"}, {"t": "Cancela lo que no usas", "cuando": "cancela"}, {"t": "Aparta al cobrar", "cuando": "aparta"}]},
+    {"tipo": "frase", "kicker": "PRUÉBALO", "voz": "Apunta durante una semana todo lo que gastes, hasta lo más pequeño. La mayoría de la gente se sorprende al ver el total, y ahí empieza el ahorro de verdad. Hazlo y luego me cuentas."},
+    {"tipo": "cta", "comenta": {"que": "cuál es tu gasto hormiga", "sigue": "para ahorrar sin sufrir"}}
+  ]
+}

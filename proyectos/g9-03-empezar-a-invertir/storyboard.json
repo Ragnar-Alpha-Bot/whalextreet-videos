@@ -1,0 +1,104 @@
+{
+ "tema": "bolsa",
+ "tipo_post": "datos",
+ "avatar": "rubio",
+ "etiqueta": "APRENDE · INVERTIR",
+ "serie_top": false,
+ "ilustrativo": true,
+ "subs": "relleno",
+ "escenas": [
+  {
+   "tipo": "gancho",
+   "voz": "Quieres invertir y no sabes por dónde empezar. Sigue este mapa.",
+   "texto": "¿POR DÓNDE EMPIEZO?",
+   "resalte": "EMPIEZO?",
+   "kicker": "GUÍA EN UN MINUTO",
+   "icono": "ninguno",
+   "grafico": "ninguno",
+   "apertura": "zoom3d",
+   "figura3d": "monedas"
+  },
+  {
+   "tipo": "cartel",
+   "numero": "10 €",
+   "mito": "Para invertir hace falta tener mucho dinero",
+   "verdad": "Se puede empezar con muy poco. Eso sí, mira bien las comisiones.",
+   "voz": "Primero, un mito: que para invertir hace falta ser rico. Falso. Hoy hay sitios que te dejan empezar con diez euros. Eso sí, mira bien las comisiones.",
+   "cuando": "Falso"
+  },
+  {
+   "tipo": "metro",
+   "titulo": "La ruta, en orden",
+   "voz": "Esta es la ruta. Primera parada, paga tus deudas caras. Segunda, junta un colchón para imprevistos. Tercera, aprende qué estás comprando. Y cuarta, invierte cada mes, aunque sea poco.",
+   "estaciones": [
+    {
+     "t": "Paga deudas caras",
+     "cuando": "deudas"
+    },
+    {
+     "t": "Colchón de imprevistos",
+     "cuando": "colchón"
+    },
+    {
+     "t": "Aprende qué compras",
+     "cuando": "aprende"
+    },
+    {
+     "t": "Invierte cada mes",
+     "cuando": "invierte"
+    }
+   ]
+  },
+  {
+   "tipo": "cuaderno",
+   "titulo": "La regla 50 · 30 · 20",
+   "sello": "Apúntalo",
+   "voz": "¿Y de dónde sale el dinero? Prueba esta regla: la mitad de tu sueldo para lo necesario, un treinta para tus caprichos y un veinte para ahorrar.",
+   "lineas": [
+    {
+     "t": "50 % para lo necesario",
+     "cuando": "mitad"
+    },
+    {
+     "t": "30 % para caprichos",
+     "cuando": "treinta"
+    },
+    {
+     "t": "20 % para ahorrar",
+     "cuando": "veinte"
+    }
+   ]
+  },
+  {
+   "tipo": "isla",
+   "titulo": "Lo que construyes",
+   "voz": "Al principio parece que no pasa nada. Al año ya tienes una base. Y con muchos años, aquello que empezó con dos bloques es otra cosa.",
+   "etapas": [
+    {
+     "t": "El primer mes",
+     "cuando": "principio"
+    },
+    {
+     "t": "El primer año",
+     "cuando": "año"
+    },
+    {
+     "t": "Muchos años",
+     "cuando": "muchos"
+    }
+   ]
+  },
+  {
+   "tipo": "frase",
+   "kicker": "OJO",
+   "voz": "Esto es para aprender, no una recomendación. Invertir tiene riesgo y puedes perder dinero. Empieza solo cuando tengas el colchón hecho y no vayas a necesitar ese dinero pronto."
+  },
+  {
+   "tipo": "cta",
+   "comenta": {
+    "que": "en qué parada estás",
+    "sigue": "para aprender a invertir"
+   }
+  }
+ ]
+}

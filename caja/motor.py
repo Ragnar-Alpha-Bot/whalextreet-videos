@@ -43,7 +43,9 @@ ANGULO = [10, 4, 22, 14, 18, 8, 16, 12]
 N_PARTICULAS = 34
 TOP_CON_SUBS_ABAJO = 240             # con los subtítulos abajo, la zona de escena sube para dejarles sitio
 FLOTANTES = ("enjambre", "conexiones", "ventanas", "montaje", "orbita")
-CON_SUBS_ABAJO = ("app_movil", "ordenador") + FLOTANTES        # escenas que, si no se dice otra cosa, llevan los subtítulos debajo
+HISTORIA = ("chat_historia", "contador_compuesto", "expediente", "panel_led", "cartel", "niveles", "comic_dias", "cuaderno", "metro",
+            "cartas", "recorte", "escritorio90", "isla", "ambiente")
+CON_SUBS_ABAJO = ("app_movil", "ordenador") + HISTORIA + FLOTANTES        # escenas que, si no se dice otra cosa, llevan los subtítulos debajo
 ESTILOS_SUBS = ("subrayado", "relleno", "recuadro")  # rotan solos de un vídeo a otro si el guion no fija «subs»
 
 
@@ -78,7 +80,7 @@ def fondo_suave(total):
            f'tl.fromTo("#luz1",{{x:0,y:0,scale:1}},{{x:-190,y:150,scale:1.18,duration:{medio},ease:"sine.inOut",yoyo:true,repeat:1}},0);\n',
            f'tl.fromTo("#luz2",{{x:0,y:0,scale:1.1}},{{x:210,y:-170,scale:.94,duration:{medio},ease:"sine.inOut",yoyo:true,repeat:1}},0);\n']
     return html, "".join(js)
-ANCHO_COMPLETO = ("terminal", "captura", "versus", "panel", "animal3d", "lingotes3d", "linea3d", "escudo3d", "ciudad3d", "grafico_pro", "app_movil", "ordenador", "frase") + FLOTANTES       # escenas que necesitan todo el ancho para leerse: en ellas no sale el avatar (la voz sigue)
+ANCHO_COMPLETO = ("terminal", "captura", "versus", "panel", "animal3d", "lingotes3d", "linea3d", "escudo3d", "ciudad3d", "grafico_pro", "app_movil", "ordenador", "frase") + HISTORIA + FLOTANTES       # escenas que necesitan todo el ancho para leerse: en ellas no sale el avatar (la voz sigue)
 
 CSS = """
 @font-face { font-family:"InterW"; src:url("assets/Inter-Bold.otf"); font-weight:700; }

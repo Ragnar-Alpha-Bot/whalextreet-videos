@@ -314,7 +314,7 @@ def e_montaje(c, d):
                  f'<div style="display:flex;align-items:center;gap:{c.px(22)}"><div style="color:var(--{tono})">{_icono(p["icono"], c.n(80))}</div><div>'
                  f'<div style="font-weight:700;font-size:{c.fs(30)};color:var(--{tono})">0{k + 1}</div>'
                  f'<div style="font-weight:700;font-size:{c.fs(52)};text-transform:uppercase;line-height:1.05">{esc(p["t"])}</div></div></div>{lineas}</div>')
-        js.append(fromTo(f"#{c.pf}p{k}", {"opacity": 0, "x": c.n(420), "rotationY": -40, "transformPerspective": 1500},
+        js.append(fromTo(f"#{c.pf}p{k}", {"opacity": 0, "x": c.n(110), "rotationY": -40, "transformPerspective": 1500},
                          {"opacity": 1, "x": 0, "rotationY": 0, "duration": .45, "ease": "power3.out"}, t))
         c.snd(t, "whoosh:" + str(k % 2), .35)
         hueco_t = (fin if fin else c.t1 - .5) - t
@@ -330,7 +330,7 @@ def e_montaje(c, d):
                          {"opacity": 1, "x": 0, "y": 0, "scale": 1, "rotation": 0, "duration": .55, "ease": "power3.inOut"}, tv))
         c.snd(tv + .5, "card", .45)
         if fin:
-            js.append(to(f"#{c.pf}p{k}", {"opacity": 0, "x": c.n(-420), "rotationY": 40, "duration": .3, "ease": "power2.in"}, fin - .15))
+            js.append(to(f"#{c.pf}p{k}", {"opacity": 0, "x": c.n(-110), "rotationY": 40, "duration": .3, "ease": "power2.in"}, fin - .15))
     tf = min(tiempos[-1] + max(.55, (c.t1 - .5 - tiempos[-1]) * .55) + .6, c.t1 - .35)
     js.append(fromTo(f"#{c.pf}ok", {"opacity": 0, "scale": 2.2}, {"opacity": 1, "scale": 1, "duration": .3, "ease": "back.out(2)"}, tf))
     c.snd(tf, "ding:1", .5)

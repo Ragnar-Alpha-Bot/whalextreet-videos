@@ -13,6 +13,7 @@ import soundfile as sf
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "caja"))
+import consistencia  # noqa: E402
 import frases  # noqa: E402
 import vozcache  # noqa: E402
 
@@ -71,7 +72,7 @@ if __name__ == "__main__":
     voces = json.loads((RAIZ / "marca" / "voces.json").read_text(encoding="utf-8"))
     hab_f = proyecto / "hablantes.json"
     hablantes = json.loads(hab_f.read_text(encoding="utf-8")) if hab_f.exists() else {}
-    prompts = {}
+    prompts, medidores = {}, {}
     cfg = frases.config_audio()
     objetivo = cfg["volumen_objetivo_rms"]
 
@@ -83,18 +84,19 @@ if __name__ == "__main__":
         quien = hablantes.get(k, "profesor")
         perfil_ruta = RAIZ / "perfiles" / voces[quien]
         pid = vozcache.id_perfil(perfil_ruta)
-        for frase, pausa in frases.trocear(texto, cfg):
+        for frase, pausa in frases.trocear_linea(k, texto, cfg):
             c = vozcache.ruta(cache, vozcache.clave(frase, pid))
             audio = None
+            revisada = c.with_suffix(".ok")           # marca: esta toma ya se comparó con la voz de referencia
             if c.exists():
                 audio, sr_c = sf.read(c, dtype="float32")
-                if frases.plausible(audio, sr_c, frase):
-                    print(f"  [{k}] «{frase[:40]}» de la caché", flush=True)
-                else:                                  # una frase mala guardada antes no debe reutilizarse
+                if not frases.plausible(audio, sr_c, frase):   # una frase mala guardada antes no debe reutilizarse
                     print(f"  Aviso: la caché tenía «{frase[:40]}» truncada; se regenera", flush=True)
                     c.unlink()
                     audio = None
-            if audio is None:
+            if audio is not None and revisada.exists():
+                print(f"  [{k}] «{frase[:40]}» de la caché", flush=True)
+            else:
                 if modelo is None:
                     import torch
                     from qwen_tts import Qwen3TTSModel
@@ -102,16 +104,21 @@ if __name__ == "__main__":
                     modelo = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
                     print(f"Modelo listo en {time.time() - t0:.0f} s", flush=True)
                 if quien not in prompts:
+                    import torch
                     prompts[quien] = torch.load(perfil_ruta, weights_only=False)
+                    medidores[quien] = consistencia.Medidor(modelo, prompts[quien], quien)
                 t1 = time.time()
 
                 def generar(frase=frase, quien=quien):
-                    w, s_ = modelo.generate_voice_clone(text=frase, language="Spanish", voice_clone_prompt=prompts[quien])
+                    w, s_ = modelo.generate_voice_clone(text=frase, language="Spanish", voice_clone_prompt=prompts[quien], temperature=0.7)
                     return np.asarray(w[0], dtype=np.float32), s_
 
-                audio, sr_c = frases.con_reintentos(generar, frase)
+                print(f"  [{k}] «{frase[:40]}»", flush=True)
+                audio, sr_c = consistencia.elegir_toma(lambda: frases.con_reintentos(generar, frase), medidores[quien], frase,
+                                                       primera=None if audio is None else (audio, sr_c))
                 sf.write(c, audio, sr_c)               # solo se guarda en la caché lo que ha pasado el control
-                print(f"  [{k}] «{frase[:40]}» {len(audio) / sr_c:.1f} s en {time.time() - t1:.0f} s", flush=True)
+                revisada.touch()
+                print(f"  [{k}] elegida: {len(audio) / sr_c:.1f} s en {time.time() - t1:.0f} s", flush=True)
             sr = sr or sr_c
             assert sr_c == sr, "las frases deben tener la misma frecuencia de muestreo"
             trozos.append((frases.acelerar(audio, sr_c, cfg["velocidad"]), pausa))

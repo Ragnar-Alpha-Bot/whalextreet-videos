@@ -38,8 +38,10 @@ def borrar_cache_de_lineas(lin, hab, claves):
     cfg = frases.config_audio()
     for k in claves:
         pid = vozcache.id_perfil(RAIZ / "perfiles" / voces[hab.get(k, "profesor")])
-        for frase, _ in frases.trocear(lin[k], cfg):
-            vozcache.ruta(RAIZ / "voz_cache", vozcache.clave(frase, pid)).unlink(missing_ok=True)
+        for frase, _ in frases.trocear_linea(k, lin[k], cfg):
+            f = vozcache.ruta(RAIZ / "voz_cache", vozcache.clave(frase, pid))
+            f.unlink(missing_ok=True)
+            f.with_suffix(".ok").unlink(missing_ok=True)
 
 
 def main(proyecto, render=True, forzar=False, revisar=True):
